@@ -70,5 +70,3 @@ Get-ChildItem -File | Where-Object {
 
     Write-Host "완료: $($_.Name) → $fileName"
 }
-
-Write-Host "`n완료! 결과는 '$outDir' 폴더에 저장되었습니다."
