@@ -1,8 +1,3 @@
-# Output folder
-$outputDir = "renamed"
-
-# Create output folder
-New-Item -ItemType Directory -Force -Path $outputDir | Out-Null
 
 # Generate 3 random lowercase letters
 function Get-RandomLetters {
@@ -30,7 +25,8 @@ Get-ChildItem -File | Where-Object {
 
         $fileName = "${w}x${h}${rand}$($file.Extension.ToLower())"
 
-        $outputPath = Join-Path $outputDir $fileName
+        # Output directly to current folder
+        $outputPath = Join-Path (Get-Location).Path $fileName
     }
     while (Test-Path -LiteralPath $outputPath)
 
