@@ -1,16 +1,10 @@
+
 # 하위 폴더는 처리하지 않음
 # 작은 이미지도 확대
 # 파일명: 가로x세로 + 랜덤 영문소문자 3자리
 
-
 # 설정: 가로 크기(px)
 $targetWidth = 640
-
-
-# 출력 폴더
-$outDir = "resized_${targetWidth}px"
-
-New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 
 
 # 랜덤 영문 소문자 3자리 생성
@@ -56,7 +50,7 @@ Get-ChildItem -File | Where-Object {
     do {
         $rand = Get-RandomLetters
         $fileName = "${w}x${h}${rand}${ext}"
-        $output = Join-Path $outDir $fileName
+        $output = Join-Path (Get-Location).Path $fileName
 
     } while (
         ($usedNames.ContainsKey($fileName)) -or
@@ -65,7 +59,7 @@ Get-ChildItem -File | Where-Object {
 
     $usedNames[$fileName] = $true
 
-    # 최종 위치로 이동
+    # 현재 폴더로 이동
     Move-Item -LiteralPath $tempFile -Destination $output
 
     Write-Host "완료: $($_.Name) → $fileName"
