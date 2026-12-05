@@ -39,5 +39,3 @@ Get-ChildItem -File | Where-Object {
 
     Write-Host "복사: $($file.Name) → $fileName"
 }
-
-Write-Host "`n완료! 결과는 '$outputDir' 폴더에 저장되었습니다." -ForegroundColor Green
